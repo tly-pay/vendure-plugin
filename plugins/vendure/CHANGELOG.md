@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- In hosted mode, the TLY Pay payment page shows a button back to your store's order page (the
+  `returnUrl` your storefront passes) once the payment is complete.
+
 ## 1.0.1
 
 - Links the source repository, https://github.com/tly-pay/vendure-plugin.

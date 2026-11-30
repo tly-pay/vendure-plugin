@@ -510,7 +510,7 @@ export class TlyPayService implements OnModuleInit {
       paymentId: created.view.paymentId,
       checkoutMode: embedded ? "embedded" : "hosted",
       hostedUrl: created.hostedUrl as string,
-      returnUrl: embedded && typeof body.return_url === "string" ? body.return_url : null,
+      returnUrl: typeof body.return_url === "string" ? body.return_url : null,
       widgetScriptUrl: widgetScriptUrl(release),
       widgetActionTimeoutSecs: release.widgetActionTimeoutSecs,
       paidStatuses: [...PAID_STATUSES],

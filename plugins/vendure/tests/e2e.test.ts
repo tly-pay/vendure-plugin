@@ -117,6 +117,10 @@ test("creates a Payment for the active Order and settles it from a signed Webhoo
   assert.equal(created.order_ref, code)
   assert.deepEqual(created.source_amount, { kind: "fiat", currency: "USD", amount_raw: "1750" })
   assert.equal(session.checkoutMode, "hosted")
+  // Hosted: the paid Hosted page links back to the storefront's return page; no checkout_origin.
+  assert.equal(created.return_url, "https://shop.example.com/checkout/confirmation")
+  assert.equal("checkout_origin" in created, false)
+  assert.equal(session.returnUrl, "https://shop.example.com/checkout/confirmation")
 
   // TLY Pay reports the Payment paid; the plugin verifies the signature, reads the Payment back and settles.
   const payment = [...core.payments.values()].find((value) => value.paymentId === session.paymentId)!
@@ -173,8 +177,8 @@ async function orderReadyForPayment(email: string): Promise<string> {
 
 async function createPayment() {
   const result = await env.shopClient.query(gql`mutation { createTlyPayPayment(
-    returnUrl: "https://shop.example.com/checkout/confirmation") { paymentId checkoutMode hostedUrl } }`)
-  return result.createTlyPayPayment as { paymentId: string; checkoutMode: string; hostedUrl: string }
+    returnUrl: "https://shop.example.com/checkout/confirmation") { paymentId checkoutMode hostedUrl returnUrl } }`)
+  return result.createTlyPayPayment as { paymentId: string; checkoutMode: string; hostedUrl: string; returnUrl: string | null }
 }
 
 async function webhook(request: Record<string, unknown>, paymentId: string, status: string, version: number) {

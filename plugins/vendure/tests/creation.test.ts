@@ -156,6 +156,42 @@ test("embedded mode requires an HTTPS return page on any domain, not only the St
   assert.equal(JSON.parse(ok.requestBody).checkout_origin, "https://shop.other.test")
 })
 
+test("hosted mode sends a usable return page as return_url without checkout_origin", async () => {
+  const { core, service } = setup()
+  const created = await service.createOrRecover({ ...checkout, returnUrl: "https://shop.other.test/order/order-1?x=1" })
+  assert.deepEqual(JSON.parse(created.requestBody), { order_ref: "order-1", client_ref: clientRef,
+    source_amount: { kind: "fiat", currency: "USD", amount_raw: "1250" },
+    return_url: "https://shop.other.test/order/order-1?x=1" })
+  assert.equal(core.posts[0]!.body, created.requestBody)
+})
+
+test("hosted mode leaves out a return page embedded mode would refuse, and still creates the Payment", async () => {
+  for (const returnUrl of ["http://shop.example.com/done", "https://example.com:8443/x",
+    "https://user:pw@shop.example.com/x", "https://shop.example.com/x#frag", "/order/order-1"]) {
+    const { core, service } = setup()
+    const created = await service.createOrRecover({ ...checkout, returnUrl })
+    assert.deepEqual(JSON.parse(created.requestBody), { order_ref: "order-1", client_ref: clientRef,
+      source_amount: { kind: "fiat", currency: "USD", amount_raw: "1250" } }, returnUrl)
+    assert.equal(core.posts.length, 1)
+  }
+})
+
+test("a hosted intent stored without return_url replays exactly as stored", async () => {
+  const { core, store, service } = setup()
+  // The body hosted intents of 1.0.1 and earlier stored, before hosted mode sent a return page.
+  const legacy = `{"order_ref":"order-1","client_ref":"${clientRef}","source_amount":{"kind":"fiat","currency":"USD","amount_raw":"1250"}}`
+  core.plan = ["lose"]
+  await assert.rejects(service.createOrRecover(checkout), /pending/)
+  assert.equal(store.rows[0]!.requestBody, legacy)
+  // The storefront now passes a return page; the retry and the scheduled recovery keep the stored body.
+  core.plan = [503]
+  await assert.rejects(service.createOrRecover({ ...checkout, returnUrl: "https://shop.example.com/order/order-1" }), /pending/)
+  assert.deepEqual(await service.recoverDue(new Date(Date.UTC(2027, 0, 1))), { bound: 1, failed: 0, pending: 0 })
+  assert.equal(store.rows.length, 1)
+  assert.deepEqual(core.posts.map((post) => post.body), [legacy, legacy, legacy])
+  assert.equal(new Set(core.posts.map((post) => post.key)).size, 1)
+})
+
 test("an expired Payment is not reused; the next attempt creates a new one with a new key", async () => {
   const { core, store, service } = setup()
   const first = await service.createOrRecover(checkout)

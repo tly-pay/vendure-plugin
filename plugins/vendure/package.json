@@ -1,6 +1,6 @@
 {
   "name": "@tly-pay/vendure-plugin",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Crypto and stablecoin payments for Vendure: accept USDT, USDC, BTC and ETH, paid straight to your own wallet",
   "author": "TLY Pay",
   "license": "MIT",

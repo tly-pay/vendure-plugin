@@ -198,9 +198,13 @@ Vendure storefronts are headless, so **Hosted checkout page** is the default che
 checkout** (Settings > Checkout) opens the TLY Pay Widget on the storefront's checkout page; it needs
 the storefront helper below and an HTTPS `returnUrl` (any domain: the website registered on the TLY Pay
 Store is optional and does not limit the storefront). In embedded mode
-the creation body carries `checkout_origin` (the Origin of `returnUrl`) and `return_url`. An existing
-intent keeps the mode it was created with; only an Order without a reusable intent uses the current
-setting.
+the creation body carries `checkout_origin` (the Origin of `returnUrl`) and `return_url`. In hosted mode
+`returnUrl` is optional; a page that passes the same checks is sent as `return_url` without
+`checkout_origin`, and the Hosted page shows a button back to it once the Payment is paid (it never
+redirects by itself). A page those checks refuse (an `http://` development storefront, say) is left out
+and the Payment is still created, only without the button. The mode of an intent is read from `checkout_origin` alone. An existing intent
+keeps the mode and body it was created with (hosted intents of 1.0.1 and earlier carry no `return_url`);
+only an Order without a reusable intent uses the current setting.
 
 ```ts
 import { createTlyPayCheckout } from "@tly-pay/vendure-plugin/storefront"
@@ -218,7 +222,7 @@ if (available && checkoutMode === "embedded") void tlyPay.preload()
 // customer choose again, retry, and show the totals of the moved Order.
 const session = await shopApi(CREATE_TLY_PAY_PAYMENT, { returnUrl: confirmationUrl(order.code) })
 const outcome = await tlyPay.open(session)
-// "hosted": the page is going to the Hosted Checkout URL.
+// "hosted": the page is going to the Hosted Checkout URL; once paid, it shows a button back to returnUrl.
 // "paid": the page is going to returnUrl.
 // "closed": show "Payment window closed. Place the order again to continue paying." and keep the
 //   checkout usable; calling the mutation again returns the same Payment.
@@ -404,6 +408,10 @@ contains the constants.
 1.0.0 was published on npm as `@tly-pay/vendure-plugin` on 2026-11-29 (organization `tly-pay`, maintainer
 `tly-tech`, npm shasum `e545ee58197ebe0746aff25d5f09dd2140a7d1da`): the archive the test site had run, published by
 the maintainer from their own terminal because the account's second factor is a web confirmation.
+1.0.1 (2026-11-30, npm shasum `69851319a60fd0e901d297a6108820c763552faf`) adds the API documentation and the
+repository link; its code equals 1.0.0. The public source is https://github.com/tly-pay/vendure-plugin: after each
+release, `node tools/github-mirror.mjs <checkout>` writes the tree into a checkout of that repository, committed as
+"Release <version>" by TLY Pay <connect@tlypay.com> and pushed with the `tlypay` account key.
 
 | Variable | Meaning | Range | Production value |
 |---|---|---|---|

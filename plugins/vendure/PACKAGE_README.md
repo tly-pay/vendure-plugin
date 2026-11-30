@@ -159,9 +159,11 @@ const outcome = await tlyPay.open(session)
 - `closed`: the window closed without payment; keep the checkout usable. Calling
   `createTlyPayPayment` again returns the same payment.
 
-In embedded mode `returnUrl` must be an HTTPS page of your storefront. Show the title
-as text, then the icons, then the coin names when they are not `null`. An order is paid only when TLY
-Pay confirms it, not when the customer closes the window.
+`returnUrl` is the HTTPS page of your storefront where the customer returns after paying: the payment
+window goes there in embedded mode, where it is required, and the hosted payment page shows a button
+back to it once the payment is complete. Show the title as text, then the icons, then the coin names
+when they are not `null`. An order is paid only when TLY Pay confirms it, not when the customer closes
+the window.
 
 ## Translations
 

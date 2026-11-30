@@ -4,7 +4,8 @@
  * The storefront preloads the Checkout Widget when the checkout page opens, and after the customer
  * places the order (the Order is in `ArrangingPayment`) it calls the Shop API mutation
  * `createTlyPayPayment(returnUrl)` and passes the returned session to `open()`:
- * - Hosted session (the default checkout mode) -> the page goes to the Hosted Checkout URL.
+ * - Hosted session (the default checkout mode) -> the page goes to the Hosted Checkout URL, which shows
+ *   a button back to the session's `returnUrl` once the Payment is paid.
  * - Embedded session -> the Widget opens over the page with `open({ paymentId, onClose })`. A close
  *   with a paid status goes to the session's `returnUrl`; any other close resolves `closed`, so the
  *   storefront shows a notice and keeps the checkout usable (calling the mutation again returns the

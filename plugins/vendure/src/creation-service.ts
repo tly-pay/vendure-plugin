@@ -77,7 +77,10 @@ export type CreatePaymentInput = {
   currencyCode: string
   /** Mode of a new intent; an Order that already has a reusable intent keeps the mode it was created with. */
   checkoutMode: CheckoutMode
-  /** Storefront page the Widget returns to after payment; required for embedded mode. */
+  /**
+   * Storefront page the customer returns to after payment: the Widget goes there in embedded mode, where
+   * it is required; the paid Hosted page links back to it in hosted mode, where it is optional.
+   */
   returnUrl: string | null
 }
 
@@ -111,9 +114,10 @@ export function embeddedBody(requestBody: string): boolean {
 }
 
 /**
- * The HTTPS storefront page the Widget returns to: port 443, no credentials or fragment. Its Origin
- * becomes `checkout_origin`. The website registered on the TLY Pay Store is optional and does not
- * limit the storefront: TLY Pay accepts any HTTPS checkout origin and records it on the Payment.
+ * The HTTPS storefront page the customer returns to after payment: port 443, no credentials or
+ * fragment. In embedded mode its Origin becomes `checkout_origin`; a hosted body carries it without
+ * one. The website registered on the TLY Pay Store is optional and does not limit the storefront:
+ * TLY Pay accepts any HTTPS checkout origin and records it on the Payment.
  */
 export function validReturnUrl(value: string | null): URL {
   let url: URL
@@ -123,6 +127,15 @@ export function validReturnUrl(value: string | null): URL {
     throw new CheckoutRejected("return_url_invalid")
   }
   return url
+}
+
+/** The hosted return page, or null for an unusable one, which is left out. */
+function usableReturnUrl(value: string): URL | null {
+  try {
+    return validReturnUrl(value)
+  } catch {
+    return null
+  }
 }
 
 const CLOSED_STATUSES = new Set(["expired", "cancelled"])
@@ -192,6 +205,12 @@ export class TlyPayCreationService {
       const returnUrl = validReturnUrl(input.returnUrl)
       body.checkout_origin = returnUrl.origin
       body.return_url = returnUrl.toString()
+    } else if (input.returnUrl !== null) {
+      // Hosted: the paid Hosted page shows a button back to this page; only embedded sends checkout_origin.
+      // An unusable page (an http:// development storefront, say) only loses that button, so it is left
+      // out rather than failing a checkout that never needed it before.
+      const returnUrl = usableReturnUrl(input.returnUrl)
+      if (returnUrl !== null) body.return_url = returnUrl.toString()
     }
     const requestBody = JSON.stringify(body)
     const requestHash = createHash("sha256").update(JSON.stringify([
