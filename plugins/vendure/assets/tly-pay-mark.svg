@@ -1,0 +1,31 @@
+<svg width="764" height="370" viewBox="84 84 764 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title>TLY Pay mark</title>
+<path d="M315.5 84C211.737 84 130.629 84.3021 99.6433 84.4368C94.418 84.4595 91.7613 90.6511 95.3594 94.4404C108.352 108.123 131.898 132.484 146.5 145C157.889 154.762 173.085 158 179.5 158H301C381.5 158 401 240.324 424.5 250C439.071 256 440 233.217 461 224C484 213.905 499.357 224.5 503 216C506.643 207.5 461 145 430.5 113C403 91.5 362.548 84 315.5 84Z" fill="url(#paint0_linear_2022_2908)"/>
+<path d="M809.999 85.4995L834.5 85.4997C848 85.4998 778.5 148.273 763.5 154C736 164.5 715.5 157.75 694 190C658.27 243.594 628.232 323.107 594.5 378.5C576.838 407.502 549.983 425.513 520 435.772C520 435.772 456 452.5 415 419.5C374 386.5 361.5 338.5 361.5 338.5C400.966 381.5 494.13 382 518.5 335C553.5 267.5 576.5 221 611.5 166.5C636 123 665.62 85.4996 721 85.4996C798.423 85.4996 804.211 85.4995 809.999 85.4995Z" fill="url(#paint1_linear_2022_2908)"/>
+<path d="M306 243C321 243 338.505 313.445 361.5 338.499C361.5 338.499 374 386.5 415 419.5C456 452.5 520 435.771 520 435.771C469.345 453.103 409.761 448.307 370.5 437C317 421.591 295.176 387 281.5 341C270.5 303.999 278.5 243 306 243Z" fill="url(#paint2_linear_2022_2908)"/>
+<circle cx="482.5" cy="269.5" r="37" fill="url(#paint3_radial_2022_2908)"/>
+<defs>
+<linearGradient id="paint0_linear_2022_2908" x1="474.5" y1="150" x2="115" y2="100" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5989FE"/>
+<stop offset="0.288206" stop-color="#2D2EE3"/>
+<stop offset="0.408827" stop-color="#2319CA"/>
+<stop offset="0.561091" stop-color="#241CD0"/>
+<stop offset="1" stop-color="#4D73FF"/>
+</linearGradient>
+<linearGradient id="paint1_linear_2022_2908" x1="818.5" y1="67.5" x2="417" y2="440.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5881FF"/>
+<stop offset="0.312608" stop-color="#4668FF"/>
+<stop offset="0.618632" stop-color="#364EFD"/>
+<stop offset="0.985166" stop-color="#2118C4"/>
+</linearGradient>
+<linearGradient id="paint2_linear_2022_2908" x1="239" y1="330" x2="528" y2="366" gradientUnits="userSpaceOnUse">
+<stop offset="0.0937048" stop-color="#281ACE"/>
+<stop offset="0.497877" stop-color="#4F7AFF"/>
+<stop offset="1" stop-color="#6289FF"/>
+</linearGradient>
+<radialGradient id="paint3_radial_2022_2908" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(482.5 269.5) rotate(90) scale(37)">
+<stop stop-color="white"/>
+<stop offset="0.774038" stop-color="#BDEA13"/>
+</radialGradient>
+</defs>
+</svg>

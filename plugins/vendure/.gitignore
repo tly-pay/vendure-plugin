@@ -1,0 +1,4 @@
+# Build output; release archives are produced by npm run package.
+/dist/
+/src/release-config.json
+*.tsbuildinfo

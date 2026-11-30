@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="98" viewBox="0 0 500 500" fill="none"><title>Solana</title>
+<g clip-path="url(#clip0_1_10007)">
+<path d="M250 0C388 0 500 111.9 500 250C500 388.1 388 500 250 500C112 500 0 388 0 250C0 112 111.9 0 250 0Z" fill="black"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M115.6 226.1H347C349.9 226.1 352.6 227.2 354.6 229.3L391.2 266.1C398 272.9 393.2 284.5 383.6 284.5H152.2C149.3 284.5 146.6 283.4 144.6 281.3L108 244.5C101.2 237.8 106 226.1 115.6 226.1ZM107.9 177.3L144.5 140.5C146.6 138.4 149.3 137.3 152.1 137.3H383.4C393 137.3 397.9 148.9 391 155.7L354.5 192.5C352.5 194.6 349.7 195.7 346.9 195.7H115.6C106 195.7 101.2 184.1 107.9 177.3ZM391.1 333.5L354.5 370.4C352.5 372.4 349.7 373.6 346.9 373.6H115.6C106 373.6 101.2 362 107.9 355.2L144.5 318.3C146.6 316.3 149.3 315.1 152.1 315.1H383.4C393.1 315 398 326.6 391.1 333.5Z" fill="url(#paint0_linear_1_10007)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_1_10007" x1="121.26" y1="383.665" x2="377.84" y2="127.085" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CB4EE8"/>
+<stop offset="1" stop-color="#10F4B1"/>
+</linearGradient>
+<clipPath id="clip0_1_10007">
+<rect width="500" height="500" fill="white"/>
+</clipPath>
+</defs>
+</svg>

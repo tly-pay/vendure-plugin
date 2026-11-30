@@ -1,0 +1,584 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-27 19:51+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+msgid "<0>{unaccepted}</0> aren't enabled in your TLY Pay store yet. Customers will see the icons but can't pay with them."
+msgstr "<0>{unaccepted}</0> aren't enabled in your TLY Pay store yet. Customers will see the icons but can't pay with them."
+
+msgid "<0>{unaccepted}</0> isn't enabled in your TLY Pay store yet. Customers will see the icon but can't pay with it."
+msgstr "<0>{unaccepted}</0> isn't enabled in your TLY Pay store yet. Customers will see the icon but can't pay with it."
+
+msgid "A TLY Pay window opens. Sign in to your account; if your browser blocks the window, the same steps continue in this tab."
+msgstr "A TLY Pay window opens. Sign in to your account; if your browser blocks the window, the same steps continue in this tab."
+
+msgid "Accept crypto payments at checkout. Orders update automatically when a payment is confirmed."
+msgstr "Accept crypto payments at checkout. Orders update automatically when a payment is confirmed."
+
+msgid "Accepted by your TLY Pay store"
+msgstr "Accepted by your TLY Pay store"
+
+msgid "Accepted now:"
+msgstr "Accepted now:"
+
+msgid "Activate your store in TLY Pay, then reconnect."
+msgstr "Activate your store in TLY Pay, then reconnect."
+
+msgid "Activated"
+msgstr "Activated"
+
+msgid "Add Crypto payment method"
+msgstr "Add Crypto payment method"
+
+msgid "Adds \"{sentence}\""
+msgstr "Adds \"{sentence}\""
+
+msgid "Advanced"
+msgstr "Advanced"
+
+msgid "All"
+msgstr "All"
+
+msgid "All TLY Pay orders"
+msgstr "All TLY Pay orders"
+
+msgid "Amount"
+msgstr "Amount"
+
+msgid "Applied"
+msgstr "Applied"
+
+msgid "Applied status"
+msgstr "Applied status"
+
+msgid "Authorize the connection again to obtain valid payment credentials."
+msgstr "Authorize the connection again to obtain valid payment credentials."
+
+msgid "Authorize this store in TLY Pay. The plugin will securely receive and save the configuration for you."
+msgstr "Authorize this store in TLY Pay. The plugin will securely receive and save the configuration for you."
+
+msgid "Cancelled"
+msgstr "Cancelled"
+
+msgid "Check the store website and payment permissions, then approve the connection."
+msgstr "Check the store website and payment permissions, then approve the connection."
+
+msgid "Checkout"
+msgstr "Checkout"
+
+msgid "Checkout appearance"
+msgstr "Checkout appearance"
+
+msgid "Checkout appearance saved."
+msgstr "Checkout appearance saved."
+
+msgid "Checkout icons"
+msgstr "Checkout icons"
+
+msgid "Checkout icons now match the coins your TLY Pay store accepts."
+msgstr "Checkout icons now match the coins your TLY Pay store accepts."
+
+msgid "Checkout mode"
+msgstr "Checkout mode"
+
+msgid "Checkout mode saved."
+msgstr "Checkout mode saved."
+
+msgid "Choose a valid checkout mode."
+msgstr "Choose a valid checkout mode."
+
+msgid "Choose checkout icons from the list."
+msgstr "Choose checkout icons from the list."
+
+msgid "Choose Standard or Test."
+msgstr "Choose Standard or Test."
+
+msgid "Choose the coin icons customers see next to TLY Pay at checkout."
+msgstr "Choose the coin icons customers see next to TLY Pay at checkout."
+
+msgid "Choose where customers pay. The hosted page is also used when the payment window cannot open."
+msgstr "Choose where customers pay. The hosted page is also used when the payment window cannot open."
+
+msgid "Closed"
+msgstr "Closed"
+
+msgid "coin names hidden"
+msgstr "coin names hidden"
+
+msgid "coin names shown"
+msgstr "coin names shown"
+
+msgid "Confirm that you understand the consequences before disconnecting."
+msgstr "Confirm that you understand the consequences before disconnecting."
+
+msgid "Connect TLY Pay"
+msgstr "Connect TLY Pay"
+
+msgid "Connect TLY Pay to choose checkout icons."
+msgstr "Connect TLY Pay to choose checkout icons."
+
+msgid "Connect your TLY Pay account"
+msgstr "Connect your TLY Pay account"
+
+msgid "Connect your TLY Pay account to finish setting up this store. Your payment credentials and Webhook are configured automatically after you authorize the connection."
+msgstr "Connect your TLY Pay account to finish setting up this store. Your payment credentials and Webhook are configured automatically after you authorize the connection."
+
+msgid "Connected"
+msgstr "Connected"
+
+msgid "Connection is unavailable. Install the current TLY Pay plugin release."
+msgstr "Connection is unavailable. Install the current TLY Pay plugin release."
+
+msgid "Creating"
+msgstr "Creating"
+
+msgid "Creation error"
+msgstr "Creation error"
+
+msgid "Creation failed"
+msgstr "Creation failed"
+
+msgid "Crypto payment"
+msgstr "Crypto payment"
+
+msgid "Customers are sent to the TLY Pay payment page. Works with every storefront."
+msgstr "Customers are sent to the TLY Pay payment page. Works with every storefront."
+
+msgid "Customers cannot choose TLY Pay until this is resolved. Follow the message above, then reload this page. If the problem continues, reconnect TLY Pay."
+msgstr "Customers cannot choose TLY Pay until this is resolved. Follow the message above, then reload this page. If the problem continues, reconnect TLY Pay."
+
+msgid "Customers see this payment method's name, \"Crypto payment\" unless you change it, with the coin icons you choose under Checkout appearance. The method is offered only while the connection and the wallet are ready and the order uses your TLY Pay currency."
+msgstr "Customers see this payment method's name, \"Crypto payment\" unless you change it, with the coin icons you choose under Checkout appearance. The method is offered only while the connection and the wallet are ready and the order uses your TLY Pay currency."
+
+msgid "Customize text"
+msgstr "Customize text"
+
+msgid "Default storefront look"
+msgstr "Default storefront look"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Disconnect"
+msgstr "Disconnect"
+
+msgid "Disconnect TLY Pay"
+msgstr "Disconnect TLY Pay"
+
+msgid "Do not change this unless you maintain the site."
+msgstr "Do not change this unless you maintain the site."
+
+msgid "Edit in Payment methods"
+msgstr "Edit in Payment methods"
+
+msgid "Embedded"
+msgstr "Embedded"
+
+msgid "Embedded checkout"
+msgstr "Embedded checkout"
+
+#. BCP 47 tag of the language of this catalog; it formats the coin list of the sentence "Pay with {list}."
+msgctxt "list format locale"
+msgid "en"
+msgstr "en"
+
+msgid "Enable in TLY Pay"
+msgstr "Enable in TLY Pay"
+
+msgid "Enter a name for the payment method."
+msgstr "Enter a name for the payment method."
+
+msgid "Expired"
+msgstr "Expired"
+
+msgid "Expires"
+msgstr "Expires"
+
+msgid "Filter by status"
+msgstr "Filter by status"
+
+msgid "Finish the connection in the TLY Pay window."
+msgstr "Finish the connection in the TLY Pay window."
+
+msgid "Finish the wallet setup in TLY Pay"
+msgstr "Finish the wallet setup in TLY Pay"
+
+msgid "Hosted"
+msgstr "Hosted"
+
+msgid "Hosted checkout page"
+msgstr "Hosted checkout page"
+
+msgid "I understand that new payments stop until this store is connected again."
+msgstr "I understand that new payments stop until this store is connected again."
+
+msgid "In TLY Pay, open Integrations > Webhooks and enable the payment notification endpoint for this website. Then reconnect TLY Pay."
+msgstr "In TLY Pay, open Integrations > Webhooks and enable the payment notification endpoint for this website. Then reconnect TLY Pay."
+
+msgid "Installation reference"
+msgstr "Installation reference"
+
+msgid "Live status"
+msgstr "Live status"
+
+msgid "Needs attention"
+msgstr "Needs attention"
+
+msgid "Next"
+msgstr "Next"
+
+msgid "No icons selected. Checkout shows the title without coin icons."
+msgstr "No icons selected. Checkout shows the title without coin icons."
+
+msgid "No notification has been received for this payment yet."
+msgstr "No notification has been received for this payment yet."
+
+msgid "No payments match this filter."
+msgstr "No payments match this filter."
+
+msgid "No TLY Pay payment is linked to this order."
+msgstr "No TLY Pay payment is linked to this order."
+
+msgid "No TLY Pay payments yet"
+msgstr "No TLY Pay payments yet"
+
+msgid "Not connected"
+msgstr "Not connected"
+
+msgid "Not enabled in your store yet"
+msgstr "Not enabled in your store yet"
+
+msgid "Notifications"
+msgstr "Notifications"
+
+msgid "Occurred"
+msgstr "Occurred"
+
+msgid "On-chain transfers are shown in TLY Pay."
+msgstr "On-chain transfers are shown in TLY Pay."
+
+msgid "Open"
+msgstr "Open"
+
+msgid "Open TLY Pay"
+msgstr "Open TLY Pay"
+
+msgid "Open TLY Pay account"
+msgstr "Open TLY Pay account"
+
+msgid "Open TLY Pay settings"
+msgstr "Open TLY Pay settings"
+
+msgid "Order"
+msgstr "Order"
+
+#. placeholder {0}: row.orderCode
+msgid "Order {0}"
+msgstr "Order {0}"
+
+msgid "Orders"
+msgstr "Orders"
+
+msgid "Overpaid"
+msgstr "Overpaid"
+
+#. placeholder {0}: page + 1
+msgid "Page {0} of {pages}"
+msgstr "Page {0} of {pages}"
+
+msgid "Paid"
+msgstr "Paid"
+
+msgid "Partially paid"
+msgstr "Partially paid"
+
+msgid "Pay with {list}."
+msgstr "Pay with {list}."
+
+msgid "Pay with supported crypto assets through TLY Pay Checkout."
+msgstr "Pay with supported crypto assets through TLY Pay Checkout."
+
+msgid "Payment credentials are valid. Complete a payment and check that its order updates to verify notification delivery."
+msgstr "Payment credentials are valid. Complete a payment and check that its order updates to verify notification delivery."
+
+msgid "Payment credentials were rejected. Reconnect TLY Pay to authorize this store again."
+msgstr "Payment credentials were rejected. Reconnect TLY Pay to authorize this store again."
+
+msgid "Payment ID"
+msgstr "Payment ID"
+
+msgid "Payment method"
+msgstr "Payment method"
+
+msgid "Payment notification credentials have changed. Reconnect TLY Pay to synchronize them."
+msgstr "Payment notification credentials have changed. Reconnect TLY Pay to synchronize them."
+
+msgid "Payment notifications are disabled in TLY Pay. Enable them in your account, then reload this page."
+msgstr "Payment notifications are disabled in TLY Pay. Enable them in your account, then reload this page."
+
+msgid "Payment permissions are missing. Reconnect TLY Pay and approve the requested permissions."
+msgstr "Payment permissions are missing. Reconnect TLY Pay and approve the requested permissions."
+
+msgid "Payments appear here when customers choose Crypto payment."
+msgstr "Payments appear here when customers choose Crypto payment."
+
+msgid "Pending"
+msgstr "Pending"
+
+msgid "Preview"
+msgstr "Preview"
+
+msgid "Previous"
+msgstr "Previous"
+
+msgid "Processing"
+msgstr "Processing"
+
+msgid "Received"
+msgstr "Received"
+
+msgid "Reconcile"
+msgstr "Reconcile"
+
+msgid "Reconciliation could not be scheduled. Try again in a few minutes."
+msgstr "Reconciliation could not be scheduled. Try again in a few minutes."
+
+msgid "Reconciliation requested. The order updates when the latest payment status is received."
+msgstr "Reconciliation requested. The order updates when the latest payment status is received."
+
+msgid "Reconnect TLY Pay"
+msgstr "Reconnect TLY Pay"
+
+msgid "Removes the saved credentials and the account binding from this Vendure server so you can connect a different TLY Pay account. Existing orders are kept, but payments of the previous connection stop updating until the same account is connected again."
+msgstr "Removes the saved credentials and the account binding from this Vendure server so you can connect a different TLY Pay account. Existing orders are kept, but payments of the previous connection stop updating until the same account is connected again."
+
+msgid "Retry connection validation"
+msgstr "Retry connection validation"
+
+msgid "Return page"
+msgstr "Return page"
+
+msgid "Review required"
+msgstr "Review required"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Save changes"
+msgstr "Save changes"
+
+msgid "Select exactly the coins your TLY Pay store accepts now"
+msgstr "Select exactly the coins your TLY Pay store accepts now"
+
+msgid "Settings"
+msgstr "Settings"
+
+msgid "Settled"
+msgstr "Settled"
+
+msgid "Settlement"
+msgstr "Settlement"
+
+msgid "Setup guide"
+msgstr "Setup guide"
+
+msgid "Show coin names under the title"
+msgstr "Show coin names under the title"
+
+msgid "Show TLY Pay payment, live status and notifications"
+msgstr "Show TLY Pay payment, live status and notifications"
+
+msgid "Site"
+msgstr "Site"
+
+msgid "Site saved. Reconnect."
+msgstr "Site saved. Reconnect."
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Start accepting crypto payments with TLY Pay."
+msgstr "Start accepting crypto payments with TLY Pay."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Sync with TLY Pay store"
+msgstr "Sync with TLY Pay store"
+
+msgid "Syncing..."
+msgstr "Syncing..."
+
+msgid "Test"
+msgstr "Test"
+
+msgid "The connection was cancelled. Your existing configuration was kept."
+msgstr "The connection was cancelled. Your existing configuration was kept."
+
+msgid "The Crypto payment method was added to this Channel."
+msgstr "The Crypto payment method was added to this Channel."
+
+msgid "The default TLY Pay site."
+msgstr "The default TLY Pay site."
+
+#. placeholder {0}: row.settleErr
+msgid "The paid payment could not be added to the Vendure order ({0}). Review the order."
+msgstr "The paid payment could not be added to the Vendure order ({0}). Review the order."
+
+msgid "The payment credential is invalid. Authorize the connection again."
+msgstr "The payment credential is invalid. Authorize the connection again."
+
+msgid "The payment notification endpoint for this website was not found in TLY Pay. Reconnect TLY Pay to restore it."
+msgstr "The payment notification endpoint for this website was not found in TLY Pay. Reconnect TLY Pay to restore it."
+
+msgid "The payment window opens on your storefront's checkout page. Requires the TLY Pay storefront helper; the hosted page is used when the window cannot open."
+msgstr "The payment window opens on your storefront's checkout page. Requires the TLY Pay storefront helper; the hosted page is used when the window cannot open."
+
+msgid "The public URL of this Vendure server changed since it was connected. Reconnect TLY Pay."
+msgstr "The public URL of this Vendure server changed since it was connected. Reconnect TLY Pay."
+
+msgid "The saved connection cannot be read because the plugin secret key changed. Reconnect TLY Pay."
+msgstr "The saved connection cannot be read because the plugin secret key changed. Reconnect TLY Pay."
+
+msgid "The shared test site."
+msgstr "The shared test site."
+
+msgid "The title is the name of the TLY Pay payment method. Add the payment method above, then change its name under Settings > Payment methods."
+msgstr "The title is the name of the TLY Pay payment method. Add the payment method above, then change its name under Settings > Payment methods."
+
+msgid "The title is the name of this Channel's TLY Pay payment method. Vendure shows that name wherever it lists the payment method."
+msgstr "The title is the name of this Channel's TLY Pay payment method. Vendure shows that name wherever it lists the payment method."
+
+msgid "The TLY Pay order records could not be read. Reload this page to try again."
+msgstr "The TLY Pay order records could not be read. Reload this page to try again."
+
+msgid "The TLY Pay payment method of this Channel has no \"TLY Pay connection and wallet are ready\" eligibility checker, so customers could choose it while TLY Pay is not ready. Select that checker under Settings > Payment methods."
+msgstr "The TLY Pay payment method of this Channel has no \"TLY Pay connection and wallet are ready\" eligibility checker, so customers could choose it while TLY Pay is not ready. Select that checker under Settings > Payment methods."
+
+msgid "The TLY Pay payment method of this Channel is disabled. Enable it under Settings > Payment methods."
+msgstr "The TLY Pay payment method of this Channel is disabled. Enable it under Settings > Payment methods."
+
+msgid "The TLY Pay status could not be read. Reload this page to try again."
+msgstr "The TLY Pay status could not be read. Reload this page to try again."
+
+msgid "This authorization belongs to a different TLY Pay store than the one connected to this website. Disconnect TLY Pay before connecting a different store. The previous configuration was kept."
+msgstr "This authorization belongs to a different TLY Pay store than the one connected to this website. Disconnect TLY Pay before connecting a different store. The previous configuration was kept."
+
+msgid "This Channel already has a TLY Pay payment method."
+msgstr "This Channel already has a TLY Pay payment method."
+
+msgid "This Channel has an enabled TLY Pay payment method."
+msgstr "This Channel has an enabled TLY Pay payment method."
+
+msgid "This Channel has no TLY Pay payment method yet."
+msgstr "This Channel has no TLY Pay payment method yet."
+
+msgid "This connection request expired. Click Connect TLY Pay to start again."
+msgstr "This connection request expired. Click Connect TLY Pay to start again."
+
+msgid "This order has no TLY Pay payment to reconcile yet."
+msgstr "This order has no TLY Pay payment to reconcile yet."
+
+msgid "This page checks again each time it opens; the plugin also rechecks automatically, so no reconnect is needed once the wallet is ready."
+msgstr "This page checks again each time it opens; the plugin also rechecks automatically, so no reconnect is needed once the wallet is ready."
+
+msgid "This page updates automatically. The plugin validates your store and configures payment notifications."
+msgstr "This page updates automatically. The plugin validates your store and configures payment notifications."
+
+msgid "Title"
+msgstr "Title"
+
+msgid "TLY Pay could not be reached just now; the local facts are shown."
+msgstr "TLY Pay could not be reached just now; the local facts are shown."
+
+msgid "TLY Pay could not be verified just now; checkout stays available and the next check runs automatically."
+msgstr "TLY Pay could not be verified just now; checkout stays available and the next check runs automatically."
+
+msgid "TLY Pay could not validate the connection. Reload this page to check again. If the problem continues, reconnect TLY Pay."
+msgstr "TLY Pay could not validate the connection. Reload this page to check again. If the problem continues, reconnect TLY Pay."
+
+msgid "TLY Pay for Vendure"
+msgstr "TLY Pay for Vendure"
+
+msgid "TLY Pay has not created this payment yet."
+msgstr "TLY Pay has not created this payment yet."
+
+msgid "TLY Pay is currently unavailable at checkout. Open TLY Pay settings to see why."
+msgstr "TLY Pay is currently unavailable at checkout. Open TLY Pay settings to see why."
+
+msgid "TLY Pay is unavailable at checkout"
+msgstr "TLY Pay is unavailable at checkout"
+
+msgid "TLY Pay must reach your Vendure server over public HTTPS to send payment notifications, so local or IP addresses such as http://127.0.0.1 cannot be connected. Set the plugin publicUrl to the public https:// URL of this server, then connect again."
+msgstr "TLY Pay must reach your Vendure server over public HTTPS to send payment notifications, so local or IP addresses such as http://127.0.0.1 cannot be connected. Set the plugin publicUrl to the public https:// URL of this server, then connect again."
+
+#. placeholder {0}: row.err
+msgid "TLY Pay rejected the payment request ({0}). The customer can place the order again to retry."
+msgstr "TLY Pay rejected the payment request ({0}). The customer can place the order again to retry."
+
+msgid "TLY Pay returned an invalid response. The previous configuration was kept."
+msgstr "TLY Pay returned an invalid response. The previous configuration was kept."
+
+msgid "TLY Pay views"
+msgstr "TLY Pay views"
+
+msgid "TLY Pay was connected and validated."
+msgstr "TLY Pay was connected and validated."
+
+msgid "TLY Pay was disconnected. Connect an account to accept payments again."
+msgstr "TLY Pay was disconnected. Connect an account to accept payments again."
+
+msgid "Unsaved changes"
+msgstr "Unsaved changes"
+
+msgid "Updated"
+msgstr "Updated"
+
+msgid "USDT (also USDT0)"
+msgstr "USDT (also USDT0)"
+
+msgid "Use the same fiat currency in your Vendure Channel and your TLY Pay store, then reconnect."
+msgstr "Use the same fiat currency in your Vendure Channel and your TLY Pay store, then reconnect."
+
+msgid "Vendure could not save the configuration. Try again; the previous configuration was kept."
+msgstr "Vendure could not save the configuration. Try again; the previous configuration was kept."
+
+msgid "Vendure order"
+msgstr "Vendure order"
+
+msgid "Version"
+msgstr "Version"
+
+#. placeholder {0}: live.statusVersion
+#. placeholder {0}: row.statusVersion
+msgid "version {0}"
+msgstr "version {0}"
+
+msgid "Wallet setup needed"
+msgstr "Wallet setup needed"
+
+msgid "Your store is connected"
+msgstr "Your store is connected"
+
+msgid "Your store is connected. Finish the wallet setup in TLY Pay to start accepting payments; TLY Pay is not offered at checkout until then."
+msgstr "Your store is connected. Finish the wallet setup in TLY Pay to start accepting payments; TLY Pay is not offered at checkout until then."
+
+msgid "Your store is inactive in TLY Pay. Activate it in your account, then reload this page."
+msgstr "Your store is inactive in TLY Pay. Activate it in your account, then reload this page."
+
+msgid "Your Vendure server could not reach TLY Pay at {apiHost}. Check that the hosting firewall allows outbound HTTPS and that the server certificates are current, then try again. The previous configuration was kept."
+msgstr "Your Vendure server could not reach TLY Pay at {apiHost}. Check that the hosting firewall allows outbound HTTPS and that the server certificates are current, then try again. The previous configuration was kept."
+
+#. placeholder {0}: status.channelCurrency
+msgid "Your Vendure server needs a public HTTPS URL and the same currency as your TLY Pay store ({0})."
+msgstr "Your Vendure server needs a public HTTPS URL and the same currency as your TLY Pay store ({0})."
