@@ -4,6 +4,7 @@ import { Args, Mutation, Query, Resolver } from "@nestjs/graphql"
 import { Allow, Ctx, Logger, Permission, RequestContext, UserInputError } from "@vendure/core"
 import type { NextFunction, Request, Response } from "express"
 import gql from "graphql-tag"
+import { expiredReturnPage } from "./connect-flow"
 import { WebhookAnswer } from "./connection-check"
 import { CheckoutRejected } from "./creation-service"
 import { TlyPayService } from "./service"
@@ -355,7 +356,10 @@ export class TlyPayController {
     else res.status(answer.status).end(answer.body)
   }
 
-  /** Needs no session: forwards `state` and `code` to the Dashboard page that started the connection. */
+  /**
+   * Needs no session: forwards `state` and `code` to the Dashboard page that started the connection. With
+   * nothing pending (completed, cancelled, disconnected) it answers the expired page of `expiredReturnPage`.
+   */
   @Get("connect/return")
   async connectReturn(@QueryParam("state") state: unknown, @QueryParam("code") code: unknown,
     @Res() res: Response): Promise<void> {
@@ -371,7 +375,11 @@ export class TlyPayController {
       res.redirect(302, target)
       return
     }
-    res.status(404).type("text/plain").send("This TLY Pay connection request expired. Start the connection again in the Vendure Dashboard.")
+    const page = expiredReturnPage()
+    res.setHeader("Content-Type", "text/html; charset=utf-8")
+    res.setHeader("X-Content-Type-Options", "nosniff")
+    res.setHeader("Content-Security-Policy", page.csp)
+    res.status(200).send(page.html)
   }
 
   @Get("coins/:file")

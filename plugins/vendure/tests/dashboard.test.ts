@@ -2,11 +2,13 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { test } from "node:test"
+import { runInNewContext } from "node:vm"
 import * as logic from "../dashboard/logic"
 import {
   CHANNEL, coinNameLabels, ConnectWindow, headerAction, IconOption, listen, listText, navigate, openPopup, paymentUrl, relay, RelayedResult,
   resultTone, returnParams, rowBadge, sameMarks, selectionNote, shownIcons, statusBadge, STORAGE_KEY, toggleMark, WINDOW_NAME,
 } from "../dashboard/logic"
+import { expiredReturnPage } from "../src/connect-flow"
 
 /** Windows of one origin sharing BroadcastChannel and storage events. */
 function browser() {
@@ -216,4 +218,25 @@ test("the connect return trusts the server's tly_popup flag, not window.name (th
   const page = readFileSync(join(__dirname, "..", "dashboard", "page.tsx"), "utf8")
   assert.ok(!/window\.name\s*===/.test(page), "page.tsx must not decide the popup by window.name")
   assert.deepEqual(returnParams("?tly_popup=1&tly_result=connection_cancelled"), { popup: true, result: "connection_cancelled" })
+})
+
+test("a return with nothing pending relays connection_expired from the callback page; a tab keeps the message", () => {
+  const { make } = browser()
+  const tab = make("")
+  const received: RelayedResult[] = []
+  const stop = listen(tab, (message) => received.push(message))
+  // The window TLY Pay returned to runs the callback's page; a tab that cannot close stays on it.
+  const script = /<script>(.*)<\/script>/.exec(expiredReturnPage().html)?.[1] ?? ""
+  const win = make("")
+  let closeCalls = 0
+  runInNewContext(script, {
+    BroadcastChannel: win.BroadcastChannel,
+    localStorage: win.localStorage,
+    window: { close() { closeCalls += 1 } },
+  })
+  const expired = { result: "connection_expired", retry: "" }
+  assert.deepEqual(received, [expired, expired])
+  assert.equal(closeCalls, 1)
+  assert.doesNotMatch(script, /setTimeout|location/)
+  stop()
 })

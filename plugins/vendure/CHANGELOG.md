@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3
+
+- A connection approved after it was completed, cancelled or disconnected no longer leaves the TLY Pay
+  window on a plain error page while the Dashboard keeps waiting: the window closes and the TLY Pay page
+  says the request expired, next to Connect TLY Pay. The release allows 15 minutes for a connection
+  instead of 5, enough to sign in to TLY Pay and free a connection slot first.
+
 ## 1.0.2
 
 - In hosted mode, the TLY Pay payment page shows a button back to your store's order page (the

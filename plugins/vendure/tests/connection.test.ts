@@ -1,10 +1,13 @@
 import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
 import { test } from "node:test"
+import type { Response } from "express"
+import { TlyPayController } from "../src/api"
 import { ConnectFlow } from "../src/connect-flow"
 import { Connection, ConnectionService, connectionUrls } from "../src/connection"
 import { ReleaseConfig, SiteMode, siteRelease } from "../src/release-config"
 import { SecretBox } from "../src/secret-box"
+import type { TlyPayService } from "../src/service"
 import { endpointId, fakeCore, memoryRecords, pendingSecret, release, sealed, secret, secretKey, storeB } from "./fixtures"
 
 const publicUrl = "https://shop.example.com/vendure/"
@@ -238,4 +241,44 @@ test("a connection of the other site is kept but unused; reconnecting replaces i
   site.mode = "standard"
   assert.equal(await connections.get(), null)
   assert.equal((await connections.status()).state, "off")
+})
+
+test("the callback redirects a pending authorization and answers nothing pending with the expired page", async () => {
+  const { flow } = setup()
+  const { state } = await startAndReturn(flow)
+  const controller = new TlyPayController({ flow } as unknown as TlyPayService)
+  const call = async (returned: string) => {
+    const output = { code: 0, headers: {} as Record<string, string>, body: "", redirect: "" }
+    const res = {
+      setHeader(name: string, value: string) { output.headers[name] = value; return this },
+      status(code: number) { output.code = code; return this },
+      send(body: string) { output.body = body; return this },
+      redirect(code: number, url: string) { output.code = code; output.redirect = url },
+    } as unknown as Response
+    await controller.connectReturn(returned, "pca1.code", res)
+    return output
+  }
+  const known = await call(state)
+  assert.equal(known.code, 302)
+  assert.deepEqual(Object.fromEntries(new URL(known.redirect).searchParams), { tly_popup: "1", tly_state: state,
+    tly_code: "pca1.code" })
+  assert.equal(known.body, "")
+
+  // Completed, cancelled or disconnected: nothing is pending and the window is unknown.
+  await flow.complete(state, "", "1")
+  const ended = await call(state)
+  assert.equal(ended.code, 200)
+  assert.equal(ended.redirect, "")
+  assert.match(ended.body, /This TLY Pay connection request expired\. Start the connection again in the Vendure Dashboard\./)
+  const script = /<script>(.*)<\/script>/.exec(ended.body)?.[1] ?? ""
+  assert.match(script, /"result":"connection_expired"/)
+  assert.doesNotMatch(script, /setTimeout|location/)
+  assert.deepEqual(ended.headers, {
+    "Cache-Control": "no-store",
+    "Referrer-Policy": "no-referrer",
+    "Content-Type": "text/html; charset=utf-8",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": `default-src 'none'; script-src 'sha256-${createHash("sha256").update(script).digest("base64")}'; `
+      + "base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  })
 })

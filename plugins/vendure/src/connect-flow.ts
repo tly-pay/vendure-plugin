@@ -21,7 +21,33 @@ export type PendingConnect = {
 
 export type ConnectResult = { result: string; retry: boolean }
 
+/** Browser-local names of the connect handshake the Dashboard listens to (`dashboard/logic.ts`). */
+const CONNECT_CHANNEL = "tly-pay-connect"
+const CONNECT_STORAGE_KEY = "tly-pay-connect-result"
+const CONNECT_RESULT_TYPE = "tly-pay-connect-result"
+
 const STATE = /^[A-Za-z0-9_-]{43}$/
+const EXPIRED_TEXT = "This TLY Pay connection request expired. Start the connection again in the Vendure Dashboard."
+
+/**
+ * The page `/tly-pay/connect/return` answers when nothing is pending, so the window it ran in is unknown:
+ * it relays `connection_expired` to the Dashboard tab like the popup does and closes. A tab that cannot
+ * close (the same-tab flow) keeps the message. The CSP allows only its script.
+ */
+export function expiredReturnPage(): { html: string; csp: string } {
+  const json = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c")
+  const script = `(function(){var payload=${json({ type: CONNECT_RESULT_TYPE, result: "connection_expired", retry: "" })};`
+    + `try{new BroadcastChannel(${json(CONNECT_CHANNEL)}).postMessage(payload);}catch(e){}`
+    + `try{localStorage.setItem(${json(CONNECT_STORAGE_KEY)},JSON.stringify({type:payload.type,result:payload.result,`
+    + "retry:payload.retry,at:Date.now()}));}catch(e){}"
+    + "try{window.close();}catch(e){}})();"
+  const hash = createHash("sha256").update(script).digest("base64")
+  return {
+    html: "<!doctype html><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex\"><title>TLY Pay</title>"
+      + `<p>${EXPIRED_TEXT}</p><script>${script}</script>`,
+    csp: `default-src 'none'; script-src 'sha256-${hash}'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+  }
+}
 
 /**
  * Account connection through the TLY Pay consent page.

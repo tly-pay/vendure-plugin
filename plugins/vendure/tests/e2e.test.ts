@@ -97,6 +97,14 @@ test("connects through the consent page and the registry callback", async () => 
   assert.deepEqual(done.tlyPayCompleteConnect, { result: "saved", retry: false })
   assert.equal(core.exchanges.length, 1)
 
+  // Returning again finds nothing pending: the page relays connection_expired and closes the window.
+  const used = await realFetch(`http://localhost:${port}/tly-pay/connect/return?state=${state}&code=pca1.code`,
+    { redirect: "manual" })
+  assert.equal(used.status, 200)
+  assert.match(used.headers.get("content-type") ?? "", /^text\/html/)
+  assert.match(used.headers.get("content-security-policy") ?? "", /script-src 'sha256-[A-Za-z0-9+/]+=*'/)
+  assert.match(await used.text(), /"result":"connection_expired".*window\.close\(\)/)
+
   const status = await env.adminClient.query(gql`query { tlyPayStatus { connected state paymentsReady currency
     webhookUrl } }`)
   assert.deepEqual(status.tlyPayStatus, { connected: true, state: "ok", paymentsReady: true, currency: "USD",

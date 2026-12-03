@@ -5,7 +5,9 @@
  * the connection on the Dashboard origin itself and relays the result to the tab that opened it
  * through BroadcastChannel and a localStorage write, then tries to close. The same policy hides the
  * popup state from the tab (`popup.closed` turns true while it is still open), so the tab only waits
- * for the relayed result. When the browser blocks the popup, the same flow runs in the current tab.
+ * for the relayed result. When the browser blocks the popup, the same flow runs in the current tab. A return
+ * with nothing pending relays `connection_expired` the same way from the callback's own page, which repeats
+ * the names below (`src/connect-flow.ts`).
  */
 export const WINDOW_NAME = "tly-pay-connect"
 export const CHANNEL = "tly-pay-connect"

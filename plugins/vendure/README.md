@@ -73,7 +73,10 @@ connection there. The popup relays the result to the opening tab through `Broadc
 `localStorage` (the app pages send `Cross-Origin-Opener-Policy`) and closes itself.
 
 Authorization uses a one-time code with PKCE. The pending state is sealed server-side for the packaged
-connection TTL; starting again supersedes it. The code is exchanged at
+connection TTL (15 minutes in the release); starting again supersedes it. An approval that returns after
+the TTL, or after the request was completed, cancelled or disconnected, closes the TLY Pay window and the
+TLY Pay page says the request expired, next to **Connect TLY Pay**; when the steps ran in the current tab
+and nothing is pending any more, the tab says the request expired. The code is exchanged at
 `POST /v1/plugins/vendure/exchange` with the installed API Key for lost-response recovery. The
 credentials are saved with the pending state before validation (`GET /v1/store`, Webhook Endpoint
 Secrets) and the Secrets are saved before they are acknowledged at
@@ -409,7 +412,8 @@ contains the constants.
 `tly-tech`, npm shasum `e545ee58197ebe0746aff25d5f09dd2140a7d1da`): the archive the test site had run, published by
 the maintainer from their own terminal because the account's second factor is a web confirmation.
 1.0.1 (2026-11-30, npm shasum `69851319a60fd0e901d297a6108820c763552faf`) adds the API documentation and the
-repository link; its code equals 1.0.0. The public source is https://github.com/tly-pay/vendure-plugin: after each
+repository link; its code equals 1.0.0. 1.0.2 (2026-12-01, npm shasum `4941db7b05a8ff5da0bbc29b4ae8abf984be0634`) adds
+the Hosted page's button back to the storefront's `returnUrl`. The public source is https://github.com/tly-pay/vendure-plugin: after each
 release, `node tools/github-mirror.mjs <checkout>` writes the tree into a checkout of that repository, committed as
 "Release <version>" by TLY Pay <connect@tlypay.com> and pushed with the `tlypay` account key.
 
@@ -418,7 +422,7 @@ release, `node tools/github-mirror.mjs <checkout>` writes the tree into a checko
 | `TLY_PAY_CONSOLE_ORIGIN` | TLY Pay app: connection page, account and Payment links | HTTPS Origin | `https://app.tlypay.com` |
 | `TLY_PAY_API_ORIGIN` | Public API of every server-side request | HTTPS Origin | `https://api.tlypay.com` |
 | `TLY_PAY_WIDGET_ORIGIN` | Widget script and Hosted page | HTTPS Origin | `https://pay.tlypay.com` |
-| `TLY_PAY_CONNECTION_TTL_SECS` | Lifetime of a pending authorization | 60-3600 | `300` |
+| `TLY_PAY_CONNECTION_TTL_SECS` | Lifetime of a pending authorization | 60-3600 | `900` |
 | `TLY_PAY_PAYMENT_RECOVERY_DELAY_SECS` | Age of a `creating` intent or unprocessed Event before recovery; early check fallback; settlement claim | 30-86400 | `120` |
 | `TLY_PAY_WIDGET_ACTION_TIMEOUT_SECS` | Deadline to load and open the Widget before the Hosted fallback | 5-120 | `15` |
 | `TLY_PAY_API_TIMEOUT_SECS` | Public API request timeout | 1-120 | `15` |
