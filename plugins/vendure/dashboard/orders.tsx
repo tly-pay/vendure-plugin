@@ -108,7 +108,7 @@ function OrdersList({ consoleOrigin, onOpen }: { consoleOrigin: string; onOpen: 
               <TableCell><StatusBadge badge={rowBadge(row.state, row.status)} /></TableCell>
               <TableCell>{row.amountRaw === "" ? "-" : formatCurrency(Number(row.amountRaw), row.currency)}</TableCell>
               <TableCell>{copy.mode(row.checkoutMode)}</TableCell>
-              <TableCell><PaymentLink consoleOrigin={consoleOrigin} paymentId={row.paymentId} /></TableCell>
+              <TableCell className="whitespace-normal break-all"><PaymentLink consoleOrigin={consoleOrigin} paymentId={row.paymentId} /></TableCell>
               <TableCell>{formatDate(row.updatedAt, { dateStyle: "medium", timeStyle: "short" })}</TableCell>
               <TableCell><Button size="sm" variant="ghost" onClick={() => onOpen(row.id)}><Trans>Details</Trans></Button></TableCell>
             </TableRow>

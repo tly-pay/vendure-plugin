@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- Long Payment IDs in the Orders table wrap instead of making the table scroll sideways on narrow screens.
+
 ## 1.0.3
 
 - A connection approved after it was completed, cancelled or disconnected no longer leaves the TLY Pay

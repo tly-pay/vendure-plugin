@@ -214,6 +214,13 @@ test("the Orders tab has no Connect TLY Pay of its own: the page header is the o
   assert.ok(!orders.includes("Connect TLY Pay"), "the empty Orders list must not repeat the header's Connect TLY Pay")
 })
 
+test("the Orders table never widens the page: it scrolls in the Dashboard Table's container and Payment IDs wrap", () => {
+  const orders = readFileSync(join(__dirname, "..", "dashboard", "orders.tsx"), "utf8")
+  assert.ok(!/<table[\s>]/.test(orders), "use the Dashboard Table, whose container scrolls horizontally, not a bare <table>")
+  assert.match(orders, /<TableCell className="whitespace-normal break-all"><PaymentLink /,
+    "the Payment ID cell must let the ID wrap instead of keeping the Table cell's no-wrap")
+})
+
 test("the connect return trusts the server's tly_popup flag, not window.name (the app's opener policy clears it)", () => {
   const page = readFileSync(join(__dirname, "..", "dashboard", "page.tsx"), "utf8")
   assert.ok(!/window\.name\s*===/.test(page), "page.tsx must not decide the popup by window.name")

@@ -413,7 +413,9 @@ contains the constants.
 the maintainer from their own terminal because the account's second factor is a web confirmation.
 1.0.1 (2026-11-30, npm shasum `69851319a60fd0e901d297a6108820c763552faf`) adds the API documentation and the
 repository link; its code equals 1.0.0. 1.0.2 (2026-12-01, npm shasum `4941db7b05a8ff5da0bbc29b4ae8abf984be0634`) adds
-the Hosted page's button back to the storefront's `returnUrl`. The public source is https://github.com/tly-pay/vendure-plugin: after each
+the Hosted page's button back to the storefront's `returnUrl`. 1.0.3 (2026-12-03, npm shasum
+`19211b8d896d8d502b279b8143bede03251dddaf`, public source commit `afac57c`) closes the connect window on a late approval
+and allows 900 seconds for a connection. The public source is https://github.com/tly-pay/vendure-plugin: after each
 release, `node tools/github-mirror.mjs <checkout>` writes the tree into a checkout of that repository, committed as
 "Release <version>" by TLY Pay <connect@tlypay.com> and pushed with the `tlypay` account key.
 

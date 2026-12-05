@@ -29,12 +29,12 @@ requirements and the accepted coins are on the
 **Payment window:** the customer pays in the TLY Pay window on your storefront, with your order code
 as the order reference.
 
-![TLY Pay crypto payment window over the Vendure storefront with the USDT amount and the Vendure order code](https://cdn.tlypay.com/assets/plugins/vendure/payment-window.png)
+![TLY Pay crypto payment window over the Vendure storefront with the USDT amount and the Vendure order code](https://cdn.tlypay.com/assets/plugins/vendure/payment-window-v2.png)
 
 **Connection and settings:** you connect your TLY Pay account by signing in and approving it in the
 Vendure Dashboard, then choose the checkout mode and appearance.
 
-![TLY Pay settings in the Vendure Dashboard with the connected TLY Pay store and the checkout options](https://cdn.tlypay.com/assets/plugins/vendure/dashboard-settings.png)
+![TLY Pay settings in the Vendure Dashboard with the connected TLY Pay store and the checkout options](https://cdn.tlypay.com/assets/plugins/vendure/dashboard-settings-v2.png)
 
 **Orders:** the Vendure Dashboard lists every TLY Pay order with its payment status.
 
